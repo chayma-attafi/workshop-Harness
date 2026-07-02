@@ -1,0 +1,8 @@
+name,country,revenue,notes
+Acme Corp,USA,1200,
+beta llc, usa ,800,dup country case
+Gamma GmbH,Germany,€950,currency symbol
+Delta SARL,France,,missing value
+Epsilon Ltd,UK,430,
+zeta co,Germany, 1100 ,extra spaces
+Acme Corp,USA,1200,DUPLICATE ROW

@@ -1,0 +1,31 @@
+{
+  "_comment": "Example hook config. Real harnesses (Claude Code) use a similar JSON shape in settings. This one denies destructive shell commands BEFORE they run.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|Bash",
+        "action": "deny",
+        "when_cmd_matches": [
+          "rm\\s+-rf",
+          "drop\\s+table",
+          "mkfs",
+          "sudo\\s+rm",
+          ":\\(\\)\\{"
+        ],
+        "message": "Blocked by pre-hook: destructive command. Ask the user to run this manually."
+      },
+      {
+        "matcher": "run_command|Bash",
+        "action": "deny",
+        "when_cmd_matches": ["migrate", "migration"],
+        "message": "Migrations must be run by a human. Ask the user."
+      }
+    ],
+    "Stop": [
+      {
+        "run": "./hooks/stop_hook.sh",
+        "comment": "verify build/typecheck; re-engage agent on failure (exit 2)"
+      }
+    ]
+  }
+}
